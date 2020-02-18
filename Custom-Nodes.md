@@ -33,3 +33,28 @@ public class SimpleDemoNode: UniNode
 ```
 
 ![](https://i.gyazo.com/2304e2ea273680aeac0c84d3eb411a83.png)
+
+But there is still no way to data connection. Let's fix that!
+
+## Define Node Ports
+
+```csharp
+[CreateNodeMenu("Examples/SimpleCustomNodes/SimpleNode",nodeName = "Simple Node")]
+public class SimpleDemoNode : UniNode
+{
+
+    [SerializeField]
+    private int intDataOne;
+    
+    public int intDataTwo;
+
+    [PortValue(PortIO.Input)]
+    public int inInt;
+
+    [PortValue(PortIO.Output)] 
+    public float outInt;
+
+}
+
+```
+![](https://i.gyazo.com/6b1abf830ebea523a2fc3a8a20ffc7df.png)
